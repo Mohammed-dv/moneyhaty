@@ -1,0 +1,770 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": [],
+      "authorship_tag": "ABX9TyP5eFXDIbjXCEkK1nNwykwb",
+      "include_colab_link": true
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "view-in-github",
+        "colab_type": "text"
+      },
+      "source": [
+        "<a href=\"https://colab.research.google.com/github/Mohammed-dv/moneyhaty/blob/main/Analysis%20of%20cafe%20sales%20data%20\" target=\"_parent\"><img src=\"https://colab.research.google.com/assets/colab-badge.svg\" alt=\"Open In Colab\"/></a>"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "import pandas as pd\n",
+        "url = \"https://raw.githubusercontent.com/siglimumuni/Datasets/master/Coffee%20Shop%20Sales.csv\"\n",
+        "df = pd.read_csv(url)\n",
+        "df.head()"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/",
+          "height": 296
+        },
+        "id": "xstbSYTMXpuh",
+        "outputId": "f558ec4e-57cd-4262-941e-eeca19a37e72"
+      },
+      "execution_count": 2,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": [
+              "   transaction_id transaction_date transaction_time  transaction_qty  \\\n",
+              "0               1           1/1/23          7:06:11                2   \n",
+              "1               2           1/1/23          7:08:56                2   \n",
+              "2               3           1/1/23          7:14:04                2   \n",
+              "3               4           1/1/23          7:20:24                1   \n",
+              "4               5           1/1/23          7:22:41                2   \n",
+              "\n",
+              "   store_id   store_location  product_id  unit_price    product_category  \\\n",
+              "0         5  Lower Manhattan          32         3.0              Coffee   \n",
+              "1         5  Lower Manhattan          57         3.1                 Tea   \n",
+              "2         5  Lower Manhattan          59         4.5  Drinking Chocolate   \n",
+              "3         5  Lower Manhattan          22         2.0              Coffee   \n",
+              "4         5  Lower Manhattan          57         3.1                 Tea   \n",
+              "\n",
+              "            product_type               product_detail  \n",
+              "0  Gourmet brewed coffee                  Ethiopia Rg  \n",
+              "1        Brewed Chai tea     Spicy Eye Opener Chai Lg  \n",
+              "2          Hot chocolate            Dark chocolate Lg  \n",
+              "3            Drip coffee  Our Old Time Diner Blend Sm  \n",
+              "4        Brewed Chai tea     Spicy Eye Opener Chai Lg  "
+            ],
+            "text/html": [
+              "\n",
+              "  <div id=\"df-427a6af1-406f-4c85-832f-aac56a98c655\" class=\"colab-df-container\">\n",
+              "    <div>\n",
+              "<style scoped>\n",
+              "    .dataframe tbody tr th:only-of-type {\n",
+              "        vertical-align: middle;\n",
+              "    }\n",
+              "\n",
+              "    .dataframe tbody tr th {\n",
+              "        vertical-align: top;\n",
+              "    }\n",
+              "\n",
+              "    .dataframe thead th {\n",
+              "        text-align: right;\n",
+              "    }\n",
+              "</style>\n",
+              "<table border=\"1\" class=\"dataframe\">\n",
+              "  <thead>\n",
+              "    <tr style=\"text-align: right;\">\n",
+              "      <th></th>\n",
+              "      <th>transaction_id</th>\n",
+              "      <th>transaction_date</th>\n",
+              "      <th>transaction_time</th>\n",
+              "      <th>transaction_qty</th>\n",
+              "      <th>store_id</th>\n",
+              "      <th>store_location</th>\n",
+              "      <th>product_id</th>\n",
+              "      <th>unit_price</th>\n",
+              "      <th>product_category</th>\n",
+              "      <th>product_type</th>\n",
+              "      <th>product_detail</th>\n",
+              "    </tr>\n",
+              "  </thead>\n",
+              "  <tbody>\n",
+              "    <tr>\n",
+              "      <th>0</th>\n",
+              "      <td>1</td>\n",
+              "      <td>1/1/23</td>\n",
+              "      <td>7:06:11</td>\n",
+              "      <td>2</td>\n",
+              "      <td>5</td>\n",
+              "      <td>Lower Manhattan</td>\n",
+              "      <td>32</td>\n",
+              "      <td>3.0</td>\n",
+              "      <td>Coffee</td>\n",
+              "      <td>Gourmet brewed coffee</td>\n",
+              "      <td>Ethiopia Rg</td>\n",
+              "    </tr>\n",
+              "    <tr>\n",
+              "      <th>1</th>\n",
+              "      <td>2</td>\n",
+              "      <td>1/1/23</td>\n",
+              "      <td>7:08:56</td>\n",
+              "      <td>2</td>\n",
+              "      <td>5</td>\n",
+              "      <td>Lower Manhattan</td>\n",
+              "      <td>57</td>\n",
+              "      <td>3.1</td>\n",
+              "      <td>Tea</td>\n",
+              "      <td>Brewed Chai tea</td>\n",
+              "      <td>Spicy Eye Opener Chai Lg</td>\n",
+              "    </tr>\n",
+              "    <tr>\n",
+              "      <th>2</th>\n",
+              "      <td>3</td>\n",
+              "      <td>1/1/23</td>\n",
+              "      <td>7:14:04</td>\n",
+              "      <td>2</td>\n",
+              "      <td>5</td>\n",
+              "      <td>Lower Manhattan</td>\n",
+              "      <td>59</td>\n",
+              "      <td>4.5</td>\n",
+              "      <td>Drinking Chocolate</td>\n",
+              "      <td>Hot chocolate</td>\n",
+              "      <td>Dark chocolate Lg</td>\n",
+              "    </tr>\n",
+              "    <tr>\n",
+              "      <th>3</th>\n",
+              "      <td>4</td>\n",
+              "      <td>1/1/23</td>\n",
+              "      <td>7:20:24</td>\n",
+              "      <td>1</td>\n",
+              "      <td>5</td>\n",
+              "      <td>Lower Manhattan</td>\n",
+              "      <td>22</td>\n",
+              "      <td>2.0</td>\n",
+              "      <td>Coffee</td>\n",
+              "      <td>Drip coffee</td>\n",
+              "      <td>Our Old Time Diner Blend Sm</td>\n",
+              "    </tr>\n",
+              "    <tr>\n",
+              "      <th>4</th>\n",
+              "      <td>5</td>\n",
+              "      <td>1/1/23</td>\n",
+              "      <td>7:22:41</td>\n",
+              "      <td>2</td>\n",
+              "      <td>5</td>\n",
+              "      <td>Lower Manhattan</td>\n",
+              "      <td>57</td>\n",
+              "      <td>3.1</td>\n",
+              "      <td>Tea</td>\n",
+              "      <td>Brewed Chai tea</td>\n",
+              "      <td>Spicy Eye Opener Chai Lg</td>\n",
+              "    </tr>\n",
+              "  </tbody>\n",
+              "</table>\n",
+              "</div>\n",
+              "    <div class=\"colab-df-buttons\">\n",
+              "\n",
+              "  <div class=\"colab-df-container\">\n",
+              "    <button class=\"colab-df-convert\" onclick=\"convertToInteractive('df-427a6af1-406f-4c85-832f-aac56a98c655')\"\n",
+              "            title=\"Convert this dataframe to an interactive table.\"\n",
+              "            style=\"display:none;\">\n",
+              "\n",
+              "  <svg xmlns=\"http://www.w3.org/2000/svg\" height=\"24px\" viewBox=\"0 -960 960 960\">\n",
+              "    <path d=\"M120-120v-720h720v720H120Zm60-500h600v-160H180v160Zm220 220h160v-160H400v160Zm0 220h160v-160H400v160ZM180-400h160v-160H180v160Zm440 0h160v-160H620v160ZM180-180h160v-160H180v160Zm440 0h160v-160H620v160Z\"/>\n",
+              "  </svg>\n",
+              "    </button>\n",
+              "\n",
+              "  <style>\n",
+              "    .colab-df-container {\n",
+              "      display:flex;\n",
+              "      gap: 12px;\n",
+              "    }\n",
+              "\n",
+              "    .colab-df-convert {\n",
+              "      background-color: #E8F0FE;\n",
+              "      border: none;\n",
+              "      border-radius: 50%;\n",
+              "      cursor: pointer;\n",
+              "      display: none;\n",
+              "      fill: #1967D2;\n",
+              "      height: 32px;\n",
+              "      padding: 0 0 0 0;\n",
+              "      width: 32px;\n",
+              "    }\n",
+              "\n",
+              "    .colab-df-convert:hover {\n",
+              "      background-color: #E2EBFA;\n",
+              "      box-shadow: 0px 1px 2px rgba(60, 64, 67, 0.3), 0px 1px 3px 1px rgba(60, 64, 67, 0.15);\n",
+              "      fill: #174EA6;\n",
+              "    }\n",
+              "\n",
+              "    .colab-df-buttons div {\n",
+              "      margin-bottom: 4px;\n",
+              "    }\n",
+              "\n",
+              "    [theme=dark] .colab-df-convert {\n",
+              "      background-color: #3B4455;\n",
+              "      fill: #D2E3FC;\n",
+              "    }\n",
+              "\n",
+              "    [theme=dark] .colab-df-convert:hover {\n",
+              "      background-color: #434B5C;\n",
+              "      box-shadow: 0px 1px 3px 1px rgba(0, 0, 0, 0.15);\n",
+              "      filter: drop-shadow(0px 1px 2px rgba(0, 0, 0, 0.3));\n",
+              "      fill: #FFFFFF;\n",
+              "    }\n",
+              "  </style>\n",
+              "\n",
+              "    <script>\n",
+              "      const buttonEl =\n",
+              "        document.querySelector('#df-427a6af1-406f-4c85-832f-aac56a98c655 button.colab-df-convert');\n",
+              "      buttonEl.style.display =\n",
+              "        google.colab.kernel.accessAllowed ? 'block' : 'none';\n",
+              "\n",
+              "      async function convertToInteractive(key) {\n",
+              "        const element = document.querySelector('#df-427a6af1-406f-4c85-832f-aac56a98c655');\n",
+              "        const dataTable =\n",
+              "          await google.colab.kernel.invokeFunction('convertToInteractive',\n",
+              "                                                    [key], {});\n",
+              "        if (!dataTable) return;\n",
+              "\n",
+              "        const docLinkHtml = 'Like what you see? Visit the ' +\n",
+              "          '<a target=\"_blank\" href=https://colab.research.google.com/notebooks/data_table.ipynb>data table notebook</a>'\n",
+              "          + ' to learn more about interactive tables.';\n",
+              "        element.innerHTML = '';\n",
+              "        dataTable['output_type'] = 'display_data';\n",
+              "        await google.colab.output.renderOutput(dataTable, element);\n",
+              "        const docLink = document.createElement('div');\n",
+              "        docLink.innerHTML = docLinkHtml;\n",
+              "        element.appendChild(docLink);\n",
+              "      }\n",
+              "    </script>\n",
+              "  </div>\n",
+              "\n",
+              "\n",
+              "    </div>\n",
+              "  </div>\n"
+            ],
+            "application/vnd.google.colaboratory.intrinsic+json": {
+              "type": "dataframe",
+              "variable_name": "df"
+            }
+          },
+          "metadata": {},
+          "execution_count": 2
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "df[\"transaction_date\"] = pd.to_datetime(df[\"transaction_date\"], format=\"%m/%d/%y\")\n",
+        "df[\"total\"] = df[\"transaction_qty\"] * df[\"unit_price\"]\n",
+        "df[\"hour\"] = pd.to_datetime(df[\"transaction_time\"], format=\"%H:%M:%S\").dt.hour\n",
+        "print(df.shape)\n",
+        "print(\"إجمالي المبيعات:\", round(df[\"total\"].sum(), 2))"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "DYU4Izb9XuI3",
+        "outputId": "668c1ba5-fada-47bd-a013-d8ce7254d9e3"
+      },
+      "execution_count": 5,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "(149116, 13)\n",
+            "إجمالي المبيعات: 698812.33\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "df.groupby(\"product_detail\")[\"transaction_qty\"].sum().sort_values(ascending=False).head(10)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/",
+          "height": 536
+        },
+        "id": "969Q-I5XXyXf",
+        "outputId": "78e90758-18c3-4eb1-988c-09c4853e2c5c"
+      },
+      "execution_count": 4,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": [
+              "product_detail\n",
+              "Earl Grey Rg                   4708\n",
+              "Dark chocolate Lg              4668\n",
+              "Morning Sunrise Chai Rg        4643\n",
+              "Latte                          4602\n",
+              "Peppermint Rg                  4564\n",
+              "Columbian Medium Roast Rg      4547\n",
+              "Traditional Blend Chai Rg      4512\n",
+              "Latte Rg                       4497\n",
+              "Our Old Time Diner Blend Sm    4484\n",
+              "Serenity Green Tea Rg          4477\n",
+              "Name: transaction_qty, dtype: int64"
+            ],
+            "text/html": [
+              "<div>\n",
+              "<style scoped>\n",
+              "    .dataframe tbody tr th:only-of-type {\n",
+              "        vertical-align: middle;\n",
+              "    }\n",
+              "\n",
+              "    .dataframe tbody tr th {\n",
+              "        vertical-align: top;\n",
+              "    }\n",
+              "\n",
+              "    .dataframe thead th {\n",
+              "        text-align: right;\n",
+              "    }\n",
+              "</style>\n",
+              "<table border=\"1\" class=\"dataframe\">\n",
+              "  <thead>\n",
+              "    <tr style=\"text-align: right;\">\n",
+              "      <th></th>\n",
+              "      <th>transaction_qty</th>\n",
+              "    </tr>\n",
+              "    <tr>\n",
+              "      <th>product_detail</th>\n",
+              "      <th></th>\n",
+              "    </tr>\n",
+              "  </thead>\n",
+              "  <tbody>\n",
+              "    <tr>\n",
+              "      <th>Earl Grey Rg</th>\n",
+              "      <td>4708</td>\n",
+              "    </tr>\n",
+              "    <tr>\n",
+              "      <th>Dark chocolate Lg</th>\n",
+              "      <td>4668</td>\n",
+              "    </tr>\n",
+              "    <tr>\n",
+              "      <th>Morning Sunrise Chai Rg</th>\n",
+              "      <td>4643</td>\n",
+              "    </tr>\n",
+              "    <tr>\n",
+              "      <th>Latte</th>\n",
+              "      <td>4602</td>\n",
+              "    </tr>\n",
+              "    <tr>\n",
+              "      <th>Peppermint Rg</th>\n",
+              "      <td>4564</td>\n",
+              "    </tr>\n",
+              "    <tr>\n",
+              "      <th>Columbian Medium Roast Rg</th>\n",
+              "      <td>4547</td>\n",
+              "    </tr>\n",
+              "    <tr>\n",
+              "      <th>Traditional Blend Chai Rg</th>\n",
+              "      <td>4512</td>\n",
+              "    </tr>\n",
+              "    <tr>\n",
+              "      <th>Latte Rg</th>\n",
+              "      <td>4497</td>\n",
+              "    </tr>\n",
+              "    <tr>\n",
+              "      <th>Our Old Time Diner Blend Sm</th>\n",
+              "      <td>4484</td>\n",
+              "    </tr>\n",
+              "    <tr>\n",
+              "      <th>Serenity Green Tea Rg</th>\n",
+              "      <td>4477</td>\n",
+              "    </tr>\n",
+              "  </tbody>\n",
+              "</table>\n",
+              "</div><br><label><b>dtype:</b> int64</label>"
+            ]
+          },
+          "metadata": {},
+          "execution_count": 4
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [],
+      "metadata": {
+        "id": "JUkXcTV4bxrO"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "df.groupby(\"product_category\")[\"total\"].sum().sort_values(ascending=False)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/",
+          "height": 418
+        },
+        "id": "SYLFdYjsX1l8",
+        "outputId": "974161b1-c9d2-40ec-91ab-c0fbedc98118"
+      },
+      "execution_count": 6,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": [
+              "product_category\n",
+              "Coffee                269952.45\n",
+              "Tea                   196405.95\n",
+              "Bakery                 82315.64\n",
+              "Drinking Chocolate     72416.00\n",
+              "Coffee beans           40085.25\n",
+              "Branded                13607.00\n",
+              "Loose Tea              11213.60\n",
+              "Flavours                8408.80\n",
+              "Packaged Chocolate      4407.64\n",
+              "Name: total, dtype: float64"
+            ],
+            "text/html": [
+              "<div>\n",
+              "<style scoped>\n",
+              "    .dataframe tbody tr th:only-of-type {\n",
+              "        vertical-align: middle;\n",
+              "    }\n",
+              "\n",
+              "    .dataframe tbody tr th {\n",
+              "        vertical-align: top;\n",
+              "    }\n",
+              "\n",
+              "    .dataframe thead th {\n",
+              "        text-align: right;\n",
+              "    }\n",
+              "</style>\n",
+              "<table border=\"1\" class=\"dataframe\">\n",
+              "  <thead>\n",
+              "    <tr style=\"text-align: right;\">\n",
+              "      <th></th>\n",
+              "      <th>total</th>\n",
+              "    </tr>\n",
+              "    <tr>\n",
+              "      <th>product_category</th>\n",
+              "      <th></th>\n",
+              "    </tr>\n",
+              "  </thead>\n",
+              "  <tbody>\n",
+              "    <tr>\n",
+              "      <th>Coffee</th>\n",
+              "      <td>269952.45</td>\n",
+              "    </tr>\n",
+              "    <tr>\n",
+              "      <th>Tea</th>\n",
+              "      <td>196405.95</td>\n",
+              "    </tr>\n",
+              "    <tr>\n",
+              "      <th>Bakery</th>\n",
+              "      <td>82315.64</td>\n",
+              "    </tr>\n",
+              "    <tr>\n",
+              "      <th>Drinking Chocolate</th>\n",
+              "      <td>72416.00</td>\n",
+              "    </tr>\n",
+              "    <tr>\n",
+              "      <th>Coffee beans</th>\n",
+              "      <td>40085.25</td>\n",
+              "    </tr>\n",
+              "    <tr>\n",
+              "      <th>Branded</th>\n",
+              "      <td>13607.00</td>\n",
+              "    </tr>\n",
+              "    <tr>\n",
+              "      <th>Loose Tea</th>\n",
+              "      <td>11213.60</td>\n",
+              "    </tr>\n",
+              "    <tr>\n",
+              "      <th>Flavours</th>\n",
+              "      <td>8408.80</td>\n",
+              "    </tr>\n",
+              "    <tr>\n",
+              "      <th>Packaged Chocolate</th>\n",
+              "      <td>4407.64</td>\n",
+              "    </tr>\n",
+              "  </tbody>\n",
+              "</table>\n",
+              "</div><br><label><b>dtype:</b> float64</label>"
+            ]
+          },
+          "metadata": {},
+          "execution_count": 6
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "df.groupby(\"hour\")[\"total\"].sum().plot(kind=\"bar\", figsize=(10,4))"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/",
+          "height": 429
+        },
+        "id": "mTAw2Q35X5aO",
+        "outputId": "13ba3fd5-77ea-48e5-8f95-08026d9f2629"
+      },
+      "execution_count": 7,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": [
+              "<Axes: xlabel='hour'>"
+            ]
+          },
+          "metadata": {},
+          "execution_count": 7
+        },
+        {
+          "output_type": "display_data",
+          "data": {
+            "text/plain": [
+              "<Figure size 1000x400 with 1 Axes>"
+            ],
+            "image/png": "iVBORw0KGgoAAAANSUhEUgAAA1AAAAF3CAYAAACrLaqWAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90bGliIHZlcnNpb24zLjEwLjAsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvlHJYcgAAAAlwSFlzAAAPYQAAD2EBqD+naQAAMGpJREFUeJzt3XlUVfX+//HXYcYBcEiGJKR0paSloSKa6S2uZFZaVlp+c8ihTEqlq2nX0MqcSlPTK7du2aRmfm9aaV+KUOtrkgNmmXM/Nekq0HWAMgWFz++PFvt2vmp9Dg4H8PlYa6/l3p/POfv9PqLwYk8uY4wRAAAAAOAP+Xi7AAAAAACoKghQAAAAAGCJAAUAAAAAlghQAAAAAGCJAAUAAAAAlghQAAAAAGCJAAUAAAAAlghQAAAAAGDJz9sFeFNZWZkOHDig2rVry+VyebscAAAAAF5ijNFPP/2kqKgo+fic/TjTJR2gDhw4oOjoaG+XAQAAAKCSyM3NVcOGDc86fkkHqNq1a0v69UMKCQnxcjUAAAAAvKWoqEjR0dFORjibSzpAlZ+2FxISQoACAAAA8IeX9nATCQAAAACwRIACAAAAAEsEKAAAAACwRIACAAAAAEsEKAAAAACwRIACAAAAAEsEKAAAAACwRIACAAAAAEsEKAAAAACwRIACAAAAAEsEKAAAAACwRIACAAAAAEt+3i4AwKWh0ZgVF2U/+6Z0uyj7AQAAlyaOQAEAAACAJQIUAAAAAFgiQAEAAACAJQIUAAAAAFgiQAEAAACAJQIUAAAAAFgiQAEAAACAJQIUAAAAAFgiQAEAAACAJQIUAAAAAFjy83YBAM6u0ZgVF3wf+6Z0u+D7AAAAqC44AgUAAAAAlghQAAAAAGCJAAUAAAAAlghQAAAAAGCJAAUAAAAAlghQAAAAAGCJAAUAAAAAlngOFKqVi/HcJIlnJwEAAFyqOAIFAAAAAJYIUAAAAABgiQAFAAAAAJYIUAAAAABgyaMAVVpaqqeeekqxsbEKDg7WVVddpWeffVbGGGeOMUZpaWmKjIxUcHCwkpKStHv3brf3OXz4sPr06aOQkBCFhYVp4MCB+vnnn93mfPPNN+rYsaOCgoIUHR2tadOmnVbPkiVL1LRpUwUFBalFixb66KOPPGkHAAAAADziUYCaOnWq5s2bpzlz5mj79u2aOnWqpk2bppdeesmZM23aNM2ePVvp6elat26datasqeTkZJ04ccKZ06dPH23dulWZmZlavny5Pv/8cw0ZMsQZLyoqUpcuXRQTE6OcnBw9//zzmjBhgl5++WVnztq1a3Xfffdp4MCB+uqrr9SjRw/16NFD33777bl8HgAAAABwVi7z28NHf+C2225TeHi4Xn31VWdbz549FRwcrLffflvGGEVFRenxxx/XX/7yF0lSYWGhwsPD9frrr6t3797avn274uLitGHDBrVu3VqSlJGRoVtvvVU//PCDoqKiNG/ePP31r39VXl6eAgICJEljxozRsmXLtGPHDklSr169dOzYMS1fvtyppV27dmrZsqXS09Ot+ikqKlJoaKgKCwsVEhJi+zGgEqtutzG/GP1Up14kbjEPAAAqxjYbeHQEqn379srKytKuXbskSV9//bXWrFmjrl27SpL27t2rvLw8JSUlOa8JDQ1VQkKCsrOzJUnZ2dkKCwtzwpMkJSUlycfHR+vWrXPm3HjjjU54kqTk5GTt3LlTR44cceb8dj/lc8r3cybFxcUqKipyWwAAAADAlkcP0h0zZoyKiorUtGlT+fr6qrS0VM8995z69OkjScrLy5MkhYeHu70uPDzcGcvLy1ODBg3ci/DzU926dd3mxMbGnvYe5WN16tRRXl7e7+7nTCZPnqynn37ak5YBAAAAwOHREah3331XCxYs0MKFC7Vp0ya98cYbeuGFF/TGG29cqPrOq7Fjx6qwsNBZcnNzvV0SAAAAgCrEoyNQo0aN0pgxY9S7d29JUosWLfT9999r8uTJ6tevnyIiIiRJ+fn5ioyMdF6Xn5+vli1bSpIiIiJUUFDg9r6nTp3S4cOHnddHREQoPz/fbU75+h/NKR8/k8DAQAUGBnrSMgAAAAA4PDoC9csvv8jHx/0lvr6+KisrkyTFxsYqIiJCWVlZznhRUZHWrVunxMRESVJiYqKOHj2qnJwcZ87KlStVVlamhIQEZ87nn3+ukydPOnMyMzN19dVXq06dOs6c3+6nfE75fgAAAADgfPMoQN1+++167rnntGLFCu3bt09Lly7VjBkzdOedd0qSXC6XRowYoYkTJ+qDDz7Qli1b1LdvX0VFRalHjx6SpGbNmumWW27R4MGDtX79en3xxRdKSUlR7969FRUVJUm6//77FRAQoIEDB2rr1q1avHixZs2apdTUVKeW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0NBQFRYWXrLXQzUas+Ki7GfflG4XZT/047nq1It08foBAADVi2028OgUPgAAAAC4lBGgAAAAAMASAQoAAAAALBGgAAAAAMASAQoAAAAALBGgAAAAAMASAQoAAAAALBGgAAAAAMASAQoAAAAALBGgAAAAAMASAQoAAAAALBGgAAAAAMASAQoAAAAALBGgAAAAAMASAQoAAAAALBGgAAAAAMASAQoAAAAALBGgAAAAAMASAQoAAAAALBGgAAAAAMASAQoAAAAALBGgAAAAAMASAQoAAAAALBGgAAAAAMASAQoAAAAALBGgAAAAAMASAQoAAAAALBGgAAAAAMASAQoAAAAALBGgAAAAAMASAQoAAAAALBGgAAAAAMASAQoAAAAALBGgAAAAAMASAQoAAAAALBGgAAAAAMASAQoAAAAALBGgAAAAAMASAQoAAAAALPl5uwAAqIoajVlxUfazb0q3i7IfAABghyNQAAAAAGCJAAUAAAAAlghQAAAAAGCJAAUAAAAAlghQAAAAAGCJAAUAAAAAlghQAAAAAGCJAAUAAAAAlghQAAAAAGCJAAUAAAAAlghQAAAAAGCJAAUAAAAAlghQAAAAAGCJAAUAAAAAlvy8XQAAALh0NBqz4oLvY9+Ubhd8HwAuXecUoKZMmaKxY8dq+PDhmjlzpiTpxIkTevzxx/XOO++ouLhYycnJ+tvf/qbw8HDndfv379fQoUO1atUq1apVS/369dPkyZPl5/efclavXq3U1FRt3bpV0dHRGjdunPr37++2/7lz5+r5559XXl6errvuOr300ktq27btubQEAEClcjECh0ToAABbFQ5QGzZs0N///ndde+21bttHjhypFStWaMmSJQoNDVVKSoruuusuffHFF5Kk0tJSdevWTREREVq7dq0OHjyovn37yt/fX5MmTZIk7d27V926ddPDDz+sBQsWKCsrS4MGDVJkZKSSk5MlSYsXL1ZqaqrS09OVkJCgmTNnKjk5WTt37lSDBg0q2hYAAIAVwi1waarQNVA///yz+vTpo1deeUV16tRxthcWFurVV1/VjBkzdNNNNyk+Pl7z58/X2rVr9eWXX0qSPvnkE23btk1vv/22WrZsqa5du+rZZ5/V3LlzVVJSIklKT09XbGyspk+frmbNmiklJUV33323XnzxRWdfM2bM0ODBgzVgwADFxcUpPT1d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QkKC8fX1Nffcc485efKkt8u00rNnT5OYmGh27Nhx2tiOHTtM+/btzd133+2Fyv6DAHUeBQcHm3379hljjGnVqpV5+eWX3cYXLFhg4uLivFFahbhcLpOfn2+MMaakpMQsXrzYJCcnG19fXxMVFWWefPLJKvUD7VVXXWX++c9/GmN+/QHW19fXvP322874e++9Zxo3buyt8jwSHBxs/t//+3/OemlpqfH39zd5eXnGGGM++eQTExUV5a3yKiQpKcl0797dFBYWnjZWWFhounfvbrp06eKFyjz39ddf/+6yePHiKhU4+vbtaxISEsyGDRtMZmamiY+PN61btzaHDx82xvwaoFwul5ertJeUlGQGDRpkioqKzPPPP28aNmxoBg0a5IwPGDDA9OjRw4sV2nO5XKZhw4amUaNGbovL5TKXX365adSokYmNjfV2mdZ++31n6NChJi4uzuzZs8cYY0xubq6Jj483Dz/8sDdL9EjNmjWd+hMSEsyUKVPcxl966SXTqlUrb5TmMZfLZebPn2+6d+9u/P39Tb169czw4cPNli1bvF1ahcTFxTk/p61cudIEBQWZuXPnOuPz5883zZo181Z5Huvatat56KGHTFlZmTHGmClTppiuXbsaY4zZtWuXadSokRk/frwXK7RXq1Yts2nTprOOb9y40dSqVesiVnQ6AtR5VK9ePbNx40ZjjDENGjQwmzdvdhv/7rvvTHBwsDdKq5DffiP7re+//96MHz/exMTEVKkfAoODg83333/vrPv7+5tvv/3WWd+3b5+pUaOGN0rzWExMjFmzZo2zfuDAAeNyucwvv/xijDFm7969JigoyFvlVUhwcPDvfiP+5ptvqsy/H5fLZXx8fIzL5TptKd9elf7tREVFmXXr1jnrJ06cMLfffrtp2bKlOXToUJU7AlWnTh2zbds2Y8yvvxzy8fFx6y8nJ8dcfvnl3irPIw899JBp2bKl0085Pz8/s3XrVi9VVXG//b5z9dVXm/fff99t/NNPP61SgTA0NNR8/fXXxphffy4o/3O57777rsp83/nt301+fr6ZOnWqadq0qfHx8TFt2rQxL7/8sikqKvJylfbO9DPBb78H7d27t8r83RhjTI0aNcyuXbuc9eLiYuPv72/+/e9/G2N+PQLaqFEjb5XnkXr16pnVq1efdXzVqlWmXr16F7Gi03EXvvOoa9eumjdvniSpU6dO+u///m+38XfffVeNGzf2Rmnn1RVXXKEJEyZo7969ysjI8HY51iIiIrRt2zZJ0u7du1VaWuqsS9LWrVu9ez6tB3r06KGHH35YGRkZWrVqlfr06aNOnTopODhYkrRz505dfvnlXq7SM2FhYdq3b99Zx/ft26ewsLCLVs+5qFu3rl555RXt3bv3tGXPnj1avny5t0v0SGFhoerUqeOsBwYG6r333lOjRo30pz/9SQUFBV6sznMlJSXOvxV/f3/VqFHDuUZFkurXr69Dhw55qzyPpKenKy0tTcnJyZozZ463yzkvXC6XJOnIkSO66qqr3MYaN26sAwcOeKOsCunUqZMWLVokSWrVqpVWr17tNr5q1aoq93+1JDVo0ECjR4/W9u3btXr1asXFxWnkyJGKjIz0dmnW6tWrp++//16SdODAAZ06dUr79+93xr///nvVrVvXW+V5LCwsTD/99JOz/ssvv+jUqVPOtcPXXnutDh486K3yPNKrVy/169dPS5cuVVFRkbO9qKhIS5cu1YABA3Tfffd5sULuwndeTZ06VR06dFCnTp3UunVrTZ8+XatXr1azZs20c+dOffnll1q6dKm3y7QWExPzu3dyc7lc+vOf/3wRKzo3ffr0Ud++fdW9e3dlZWVp9OjR+stf/qJDhw7J5XLpueee09133+3tMq1MnDhRBw8e1O23367S0lIlJibq7bffdsZdLpcmT57sxQo9N2jQIPXt21dPPfWUbr75ZreLRrOysjRx4kQ9+uijXq7STnx8vA4cOHDWi62PHj0qU4Xu33PllVfqm2++cbshgZ+fn5YsWaJ77rlHt912mxer81x0dLT27NmjRo0aSZLeeecdtx/8Dh486BaoKrs777xTbdu2Vd++fbVixQrNnz/f2yWdk/79+yswMFAnT57U3r17dc011zhjeXl5VeYXKZI0ZcoUdezYUQcOHNANN9ygv/71r9qwYYPzc8HixYuVnp7u7TKtlAfb/6tjx47q2LGjZs+ercWLF1/kqique/fuzg2yPvjgA/Xt21ePP/64cwOtUaNGqUuXLt4u09qf//xnpaamKj09XYGBgRo7dqxatmzp3Exq//79VeaXxDNmzFBZWZl69+7tFgJLSkrk5+engQMH6oUXXvBukV49/lUNHTlyxDzxxBMmLi7OBAUFmYCAABMTE2Puv/9+s2HDBm+Xd0krLS01zz33nLntttvMpEmTTFlZmVm0aJGJjo429erVM/379zc///yzt8v0yPHjx90u5q/qpkyZYiIjI51T3MpPd4uMjDRTp071dnnW3nvvPfPWW2+ddfzw4cPm9ddfv4gVnZvRo0ef9fqzkydPmjvuuKNKXQM1YcIEs2jRorOOP/nkk+auu+66iBWdH2VlZWbSpEkmIiLC+Pr6VslT+Pr37++2LF682G181KhRJjk52UvVVcx3331nevfubWrXru2cyuvv72/at29vli5d6u3yrJ3ttP6q6ueffzaDBw82zZs3N0OGDDHFxcXm+eefNwEBAcblcpnOnTtXqX7z8/NNu3btnO+fMTExbtcRLVmyxMyePduLFXqusLDQrFy50ixcuNAsXLjQrFy58ozXSXsDtzEHUOns3bvX7Tbm5Y8GgHecOnVKv/zyi0JCQs46/q9//ava3N74l19+ka+vrwIDA71dSoXk5ORozZo16tu3r9upl9XBsWPH5Ovrq6CgIG+X4jFjjAoKClRWVqb69etXqduxX0pOnDihkydPVrnHgJTbvXu3iouL1bRp0yrxWJaqimugAFQ6sbGxSkxMVGJiohOecnNz9eCDD3q5svOjqvXi5+d31vAk/XrK29NPP30RK7qwDh06pKFDh3q7jAqLj4/X8OHDVadOnSr3tfZHDh8+rEceecTbZVSIy+VSeHi4IiMjnfBUnf5+qksvQUFBql27dpXtp0mTJmrevPlp4amq9XP8+HGtWbPG7Vr1cidOnNCbb77phar+gyNQAKqEr7/+Wtdff71KS0u9Xco5q069SPRTmVWnXiT6qcyqUy8S/XjTrl271KVLF+3fv18ul0s33HCDFi1apKioKEm/XhsdFRXl1V44tgegUvjggw9+d3zPnj0XqZJzV516keinMqtOvUj0U5lVp14k+qnMnnjiCTVv3lwbN27U0aNHNWLECN1www1avXq1rrjiCm+XJ4kjUAAqifI7H/3ef0kul6tK/PasOvUi0U9lVp16keinMqtOvUj0U5mFh4fr008/VYsWLST9ev3gI488oo8++kirVq1SzZo1vX4EimugAFQKkZGReu+991RWVnbGZdOmTd4u0Vp16kWin8qsOvUi0U9lVp16keinMjt+/LjbNVwul0vz5s3T7bffrk6dOmnXrl1erO5XBCgAlUJ8fLxycnLOOv5Hv1mrTKpTLxL9VGbVqReJfiqz6tSLRD+VWdOmTbVx48bTts+ZM0fdu3fXHXfc4YWq3HENFIBKYdSoUTp27NhZxxs3bqxVq1ZdxIoqrjr1ItFPZVadepHopzKrTr1I9FOZ3XnnnVq0aJEeeOCB08bmzJmjsrIyrz+AmmugAAAAAMASp/ABAAAAgCUCFAAAAABYIkABAAAAgCUCFAAAAABYIkABAKqFzp07a8SIEd4uAwBQzRGgAAAAAMASAQoAgAoqKSnxdgkAgIuMAAUAqDbKyso0evRo1a1bVxEREZowYYIztn//fnXv3l21atVSSEiI7r33XuXn5zvj/fv3V48ePdzeb8SIEercubOz3rlzZ6WkpGjEiBGqX7++kpOTL3BHAIDKhgAFAKg23njjDdWsWVPr1q3TtGnT9MwzzygzM1NlZWXq3r27Dh8+rM8++0yZmZnas2ePevXqVaF9BAQE6IsvvlB6evoF6AIAUJn5ebsAAADOl2uvvVbjx4+XJDVp0kRz5sxRVlaWJGnLli3au3evoqOjJUlvvvmmrrnmGm3YsEFt2rSx3keTJk00bdq08188AKBK4AgUAKDauPbaa93WIyMjVVBQoO3btys6OtoJT5IUFxensLAwbd++3aN9xMfHn5daAQBVEwEKAFBt+Pv7u627XC6VlZVZvdbHx0fGGLdtJ0+ePG1ezZo1K14gAKDKI0ABAKq9Zs2aKTc3V7m5uc62bdu26ejRo4qLi5MkXXbZZTp48KDb6zZv3nwxywQAVAEEKABAtZeUlKQWLVqoT58+2rRpk9avX6++ffuqU6dOat26tSTppptu0saNG/Xmm29q9+7dGj9+vL799lsvVw4AqGwIUACAas/lcun9999XnTp1dOONNyopKUlXXnmlFi9e7MxJTk7WU089pdGjR6tNmzb66aef1LdvXy9WDQCojFzm/57wDQAAAAA4I45AAQAAAIAlAhQAAAAAWCJAAQAAAIAlAhQAAAAAWCJAAQAAAIAlAhQAAAAAWCJAAQAAAIAlAhQAAAAAWCJAAQAAAIAlAhQAAAAAWCJAAQAAAIAlAhQAAAAAWPr/Ko7aTFlE/9MAAAAASUVORK5CYII=\n"
+          },
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "df.groupby(\"transaction_id\")[\"total\"].sum().mean()"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "collapsed": true,
+        "id": "HMZFbUw_YBCx",
+        "outputId": "79c1e7a6-e77c-41d0-9f33-08e0728fa716"
+      },
+      "execution_count": 9,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": [
+              "np.float64(4.6863671906435265)"
+            ]
+          },
+          "metadata": {},
+          "execution_count": 9
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "df.groupby(\"store_location\")[\"total\"].sum().sort_values(ascending=False)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/",
+          "height": 210
+        },
+        "id": "hxwpwUAPZyUx",
+        "outputId": "362bce45-8fc6-420c-d1e7-14cb37e3937e"
+      },
+      "execution_count": 10,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": [
+              "store_location\n",
+              "Hell's Kitchen     236511.17\n",
+              "Astoria            232243.91\n",
+              "Lower Manhattan    230057.25\n",
+              "Name: total, dtype: float64"
+            ],
+            "text/html": [
+              "<div>\n",
+              "<style scoped>\n",
+              "    .dataframe tbody tr th:only-of-type {\n",
+              "        vertical-align: middle;\n",
+              "    }\n",
+              "\n",
+              "    .dataframe tbody tr th {\n",
+              "        vertical-align: top;\n",
+              "    }\n",
+              "\n",
+              "    .dataframe thead th {\n",
+              "        text-align: right;\n",
+              "    }\n",
+              "</style>\n",
+              "<table border=\"1\" class=\"dataframe\">\n",
+              "  <thead>\n",
+              "    <tr style=\"text-align: right;\">\n",
+              "      <th></th>\n",
+              "      <th>total</th>\n",
+              "    </tr>\n",
+              "    <tr>\n",
+              "      <th>store_location</th>\n",
+              "      <th></th>\n",
+              "    </tr>\n",
+              "  </thead>\n",
+              "  <tbody>\n",
+              "    <tr>\n",
+              "      <th>Hell's Kitchen</th>\n",
+              "      <td>236511.17</td>\n",
+              "    </tr>\n",
+              "    <tr>\n",
+              "      <th>Astoria</th>\n",
+              "      <td>232243.91</td>\n",
+              "    </tr>\n",
+              "    <tr>\n",
+              "      <th>Lower Manhattan</th>\n",
+              "      <td>230057.25</td>\n",
+              "    </tr>\n",
+              "  </tbody>\n",
+              "</table>\n",
+              "</div><br><label><b>dtype:</b> float64</label>"
+            ]
+          },
+          "metadata": {},
+          "execution_count": 10
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "df.groupby(\"product_detail\")[\"total\"].sum().sort_values(ascending=False).head(5)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/",
+          "height": 307
+        },
+        "id": "tsBTZFxUZ18J",
+        "outputId": "100d5461-ec11-443d-f5b3-3b65e2c6e343"
+      },
+      "execution_count": 11,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": [
+              "product_detail\n",
+              "Sustainably Grown Organic Lg    21151.75\n",
+              "Dark chocolate Lg               21006.00\n",
+              "Latte Rg                        19112.25\n",
+              "Cappuccino Lg                   17641.75\n",
+              "Morning Sunrise Chai Lg         17384.00\n",
+              "Name: total, dtype: float64"
+            ],
+            "text/html": [
+              "<div>\n",
+              "<style scoped>\n",
+              "    .dataframe tbody tr th:only-of-type {\n",
+              "        vertical-align: middle;\n",
+              "    }\n",
+              "\n",
+              "    .dataframe tbody tr th {\n",
+              "        vertical-align: top;\n",
+              "    }\n",
+              "\n",
+              "    .dataframe thead th {\n",
+              "        text-align: right;\n",
+              "    }\n",
+              "</style>\n",
+              "<table border=\"1\" class=\"dataframe\">\n",
+              "  <thead>\n",
+              "    <tr style=\"text-align: right;\">\n",
+              "      <th></th>\n",
+              "      <th>total</th>\n",
+              "    </tr>\n",
+              "    <tr>\n",
+              "      <th>product_detail</th>\n",
+              "      <th></th>\n",
+              "    </tr>\n",
+              "  </thead>\n",
+              "  <tbody>\n",
+              "    <tr>\n",
+              "      <th>Sustainably Grown Organic Lg</th>\n",
+              "      <td>21151.75</td>\n",
+              "    </tr>\n",
+              "    <tr>\n",
+              "      <th>Dark chocolate Lg</th>\n",
+              "      <td>21006.00</td>\n",
+              "    </tr>\n",
+              "    <tr>\n",
+              "      <th>Latte Rg</th>\n",
+              "      <td>19112.25</td>\n",
+              "    </tr>\n",
+              "    <tr>\n",
+              "      <th>Cappuccino Lg</th>\n",
+              "      <td>17641.75</td>\n",
+              "    </tr>\n",
+              "    <tr>\n",
+              "      <th>Morning Sunrise Chai Lg</th>\n",
+              "      <td>17384.00</td>\n",
+              "    </tr>\n",
+              "  </tbody>\n",
+              "</table>\n",
+              "</div><br><label><b>dtype:</b> float64</label>"
+            ]
+          },
+          "metadata": {},
+          "execution_count": 11
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "# Coffee Shop Sales Analysis\n",
+        "\n",
+        "Analysis of 149,116 sales rows from a fictional coffee shop chain, January to June 2023, across 3 stores.\n",
+        "\n",
+        "## Questions\n",
+        "1. What sells the most by quantity?\n",
+        "2. Which hour generates the most revenue?\n",
+        "3. What is the average ticket size?\n",
+        "4. Does the top-selling product also generate the most revenue?\n",
+        "\n",
+        "## Findings\n",
+        "- The morning block carries the business: **10:00 is the peak hour** with 26,713 items and $88,673 in revenue, with 9:00 and 8:00 close behind.\n",
+        "- **Volume and revenue leaders are different products.** Earl Grey Rg sells the most units (4,708), but Sustainably Grown Organic Lg generates the most revenue ($21,152).\n",
+        "- **Average ticket is $4.69**, which is low for a cafe and worth investigating with basket-level data.\n",
+        "- Coffee brings $269,952 of $698,812 total revenue (39%), with Tea second at $196,406.\n",
+        "\n",
+        "## Data\n",
+        "Coffee Shop Sales sample dataset from Maven Analytics: 149,116 sales rows, 11 columns, fictional cafe."
+      ],
+      "metadata": {
+        "id": "pPgDvhZjcqFc"
+      }
+    }
+  ]
+}
