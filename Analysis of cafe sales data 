@@ -4,7 +4,7 @@
   "metadata": {
     "colab": {
       "provenance": [],
-      "authorship_tag": "ABX9TyP5eFXDIbjXCEkK1nNwykwb",
+      "authorship_tag": "ABX9TyOxX6TeE2F2UrXHbpEisDF7",
       "include_colab_link": true
     },
     "kernelspec": {
@@ -42,7 +42,7 @@
         "id": "xstbSYTMXpuh",
         "outputId": "f558ec4e-57cd-4262-941e-eeca19a37e72"
       },
-      "execution_count": 2,
+      "execution_count": null,
       "outputs": [
         {
           "output_type": "execute_result",
@@ -286,7 +286,7 @@
         "id": "DYU4Izb9XuI3",
         "outputId": "668c1ba5-fada-47bd-a013-d8ce7254d9e3"
       },
-      "execution_count": 5,
+      "execution_count": null,
       "outputs": [
         {
           "output_type": "stream",
@@ -311,7 +311,7 @@
         "id": "969Q-I5XXyXf",
         "outputId": "78e90758-18c3-4eb1-988c-09c4853e2c5c"
       },
-      "execution_count": 4,
+      "execution_count": null,
       "outputs": [
         {
           "output_type": "execute_result",
@@ -408,13 +408,6 @@
       ]
     },
     {
-      "cell_type": "markdown",
-      "source": [],
-      "metadata": {
-        "id": "JUkXcTV4bxrO"
-      }
-    },
-    {
       "cell_type": "code",
       "source": [
         "df.groupby(\"product_category\")[\"total\"].sum().sort_values(ascending=False)"
@@ -427,7 +420,7 @@
         "id": "SYLFdYjsX1l8",
         "outputId": "974161b1-c9d2-40ec-91ab-c0fbedc98118"
       },
-      "execution_count": 6,
+      "execution_count": null,
       "outputs": [
         {
           "output_type": "execute_result",
@@ -531,7 +524,7 @@
         "id": "mTAw2Q35X5aO",
         "outputId": "13ba3fd5-77ea-48e5-8f95-08026d9f2629"
       },
-      "execution_count": 7,
+      "execution_count": null,
       "outputs": [
         {
           "output_type": "execute_result",
@@ -568,7 +561,7 @@
         "id": "HMZFbUw_YBCx",
         "outputId": "79c1e7a6-e77c-41d0-9f33-08e0728fa716"
       },
-      "execution_count": 9,
+      "execution_count": null,
       "outputs": [
         {
           "output_type": "execute_result",
@@ -595,7 +588,7 @@
         "id": "hxwpwUAPZyUx",
         "outputId": "362bce45-8fc6-420c-d1e7-14cb37e3937e"
       },
-      "execution_count": 10,
+      "execution_count": null,
       "outputs": [
         {
           "output_type": "execute_result",
@@ -669,7 +662,7 @@
         "id": "tsBTZFxUZ18J",
         "outputId": "100d5461-ec11-443d-f5b3-3b65e2c6e343"
       },
-      "execution_count": 11,
+      "execution_count": null,
       "outputs": [
         {
           "output_type": "execute_result",
