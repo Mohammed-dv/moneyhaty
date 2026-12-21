@@ -4,7 +4,7 @@
   "metadata": {
     "colab": {
       "provenance": [],
-      "authorship_tag": "ABX9TyOxX6TeE2F2UrXHbpEisDF7",
+      "authorship_tag": "ABX9TyNQx/Sx7f8K5YaklTudxFjw",
       "include_colab_link": true
     },
     "kernelspec": {
@@ -27,6 +27,33 @@
       ]
     },
     {
+      "cell_type": "markdown",
+      "source": [
+        "# Coffee Shop Sales Analysis\n",
+        "\n",
+        "Analysis of 149,116 sales rows from a fictional coffee shop chain, January to June 2023, across 3 stores.\n",
+        "\n",
+        "## Questions\n",
+        "1. What sells the most by quantity?\n",
+        "2. Which hour generates the most revenue?\n",
+        "3. What is the average ticket size?\n",
+        "4. Does the top-selling product also generate the most revenue?\n",
+        "\n",
+        "## Findings\n",
+        "- The morning block carries the business: **10:00 is the peak hour** with 26,713 items and $88,673 in revenue, with 9:00 and 8:00 close behind.\n",
+        "- **Volume and revenue leaders are different products.** Earl Grey Rg sells the most units (4,708), but Sustainably Grown Organic Lg generates the most revenue ($21,152).\n",
+        "- **Average ticket is $4.69**, which is low for a cafe and worth investigating with basket-level data.\n",
+        "- Coffee brings $269,952 of $698,812 total revenue (39%), with Tea second at $196,406.\n",
+        "\n",
+        "## Data\n",
+        "Coffee Shop Sales sample dataset from Maven Analytics: 149,116 sales rows, 11 columns, fictional cafe."
+      ],
+      "metadata": {
+        "editable": false,
+        "id": "LdkBATIGMIcj"
+      }
+    },
+    {
       "cell_type": "code",
       "source": [
         "import pandas as pd\n",
@@ -40,7 +67,8 @@
           "height": 296
         },
         "id": "xstbSYTMXpuh",
-        "outputId": "f558ec4e-57cd-4262-941e-eeca19a37e72"
+        "outputId": "f558ec4e-57cd-4262-941e-eeca19a37e72",
+        "collapsed": true
       },
       "execution_count": null,
       "outputs": [
@@ -732,32 +760,6 @@
           "execution_count": 11
         }
       ]
-    },
-    {
-      "cell_type": "markdown",
-      "source": [
-        "# Coffee Shop Sales Analysis\n",
-        "\n",
-        "Analysis of 149,116 sales rows from a fictional coffee shop chain, January to June 2023, across 3 stores.\n",
-        "\n",
-        "## Questions\n",
-        "1. What sells the most by quantity?\n",
-        "2. Which hour generates the most revenue?\n",
-        "3. What is the average ticket size?\n",
-        "4. Does the top-selling product also generate the most revenue?\n",
-        "\n",
-        "## Findings\n",
-        "- The morning block carries the business: **10:00 is the peak hour** with 26,713 items and $88,673 in revenue, with 9:00 and 8:00 close behind.\n",
-        "- **Volume and revenue leaders are different products.** Earl Grey Rg sells the most units (4,708), but Sustainably Grown Organic Lg generates the most revenue ($21,152).\n",
-        "- **Average ticket is $4.69**, which is low for a cafe and worth investigating with basket-level data.\n",
-        "- Coffee brings $269,952 of $698,812 total revenue (39%), with Tea second at $196,406.\n",
-        "\n",
-        "## Data\n",
-        "Coffee Shop Sales sample dataset from Maven Analytics: 149,116 sales rows, 11 columns, fictional cafe."
-      ],
-      "metadata": {
-        "id": "pPgDvhZjcqFc"
-      }
     }
   ]
 }
